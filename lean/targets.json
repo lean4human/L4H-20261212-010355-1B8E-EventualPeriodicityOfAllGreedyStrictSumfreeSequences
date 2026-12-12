@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-010355-1B8E-EventualPeriodicityOfAllGreedyStrictSumfreeSequences",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $t$ and every strictly increasing tuple of positive seeds $s_1<\\cdots<s_t$, let $S=\\{s_n:n\\ge 1\\}$ be the range of the greedy strict sum-free sequence defined below. Is the characteristic sequence of $S$ always eventually periodic? In other words, must there exist positive integers $K$ and $m$ such that\n\n$$\n\\forall x\\in\\mathbb{N}_{>0},\\quad x\\ge K\\ \\Longrightarrow\\ \\bigl(x\\in S\\ \\Longleftrightarrow\\ x+m\\in S\\bigr)?\n$$",
+          "title": "Eventual periodicity conjecture for all greedy strict sum-free sequences",
+          "value": "An answer would settle whether the membership pattern eventually repeats for every positive number of seeds and every choice of increasing positive seeds."
+        },
+        "zh": {
+          "statement": "对每个正整数 $t$ 和每组严格递增的正整数初值 $s_1<\\cdots<s_t$，令 $S=\\{s_n:n\\ge 1\\}$ 为按下述规则生成的贪心严格无和序列的值域。$S$ 的特征序列是否总是最终周期的？也就是说，是否必有正整数 $K$ 和 $m$ 使得\n\n$$\n\\forall x\\in\\mathbb{N}_{>0},\\quad x\\ge K\\ \\Longrightarrow\\ \\bigl(x\\in S\\ \\Longleftrightarrow\\ x+m\\in S\\bigr)?\n$$",
+          "title": "所有贪心严格无和序列的最终周期性猜想",
+          "value": "这个猜想询问，无论取多少个初值、怎样选取递增的正整数初值，序列值域的成员模式是否最终都会重复。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daan van Berkel",
+          "Wieb Bosma"
+        ],
+        "locator": "Introduction, page one, the general conjecture in the paragraph on the prototypical example, and page two, the first question in the paragraph beginning “The type of question we would like to address”.",
+        "path": "README.md",
+        "prior_credit": "Daan van Berkel and Wieb Bosma formulate the general conjecture and establish periodicity for the one-seed case and for families with two or three seeds. The Trureturing boundary classification gives periodicity and the least parameters for the specific three-seed family in Conjecture Four.",
+        "revision": "3350dfb928b077580e8ca9faf51dee95de5edc50",
+        "sha256": "c971d8794ca42005c7821fdcf34227eb5042303bead375de8c97c37bf8f6385c"
+      },
+      "state": "preparing",
+      "target_digest": "a4bd3bf2baad59caf8f9bb0ccf10b2a4d7791b8aaa23d1d0d0e250ebfd994e30"
+    }
+  }
 }

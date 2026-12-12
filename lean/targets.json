@@ -24,6 +24,30 @@
           "value": "这个猜想询问，无论取多少个初值、怎样选取递增的正整数初值，序列值域的成员模式是否最终都会重复。"
         }
       },
+      "review": {
+        "boundary_cases": "The seed count may be one. The recurrence starts immediately after the last seed, and the cutoff includes its endpoint.",
+        "correspondence": {
+          "conclusion": "The characteristic sequence of range membership has a repeating tail with some positive shift after some positive value cutoff.",
+          "correspondence": "Translate each one-based sequence position to the corresponding zero-based Lean position. The finite index subsets encode the distinct summands, and equality of characteristic values is the equivalence of range membership.",
+          "definitions": "The source generates an increasing sequence from prescribed seeds by taking the least larger integer outside all sums of the required number of distinct earlier terms.",
+          "hypotheses": "Every positive seed count and every strictly increasing positive seed tuple of that length are admitted.",
+          "reviewer": "site-review-ZcEsFG6-fa_bE2M7avncGBPDvRp_A9qGPbWnlrDrnn4",
+          "scope": "The conjecture asks whether a period always exists. The conditional question about how the least parameters depend on the input remains a separate part of the introduction.",
+          "source_statement": "The introduction states the general eventual-periodicity conjecture on page one and asks it explicitly as the first question on page two."
+        },
+        "dependencies": "The target uses finite sets, their sums and cardinalities, the minimum predicate and the range of a function. The correspondence depends on the definitions on pages one and two.",
+        "domains": "The seed count, sequence entries, cutoff and shift use natural numbers with explicit positivity or positivity inherited from the seed and the strict increase.",
+        "evidence": {
+          "audit_sha256": "ff8cfbcb127e0cac21e2380a830b2baa556c8233304ba773bad072172a06c9f9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7d6902a50c0f42c47e131ff50949b889518b7d582eab5b2702ac9c8900eb8979"
+        },
+        "nonvacuity": "For every admitted prefix there are finitely many forbidden sums and infinitely many larger integers, giving a unique least admissible choice and a unique infinite sequence.",
+        "preparer": "site-publication-3350dfb928b077580e8ca9faf51dee95de5edc50",
+        "reviewer": "site-review-ZcEsFG6-fa_bE2M7avncGBPDvRp_A9qGPbWnlrDrnn4",
+        "source_sha256": "c971d8794ca42005c7821fdcf34227eb5042303bead375de8c97c37bf8f6385c",
+        "target_digest": "a4bd3bf2baad59caf8f9bb0ccf10b2a4d7791b8aaa23d1d0d0e250ebfd994e30"
+      },
       "source": {
         "authors": [
           "Daan van Berkel",
@@ -35,7 +59,7 @@
         "revision": "3350dfb928b077580e8ca9faf51dee95de5edc50",
         "sha256": "c971d8794ca42005c7821fdcf34227eb5042303bead375de8c97c37bf8f6385c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a4bd3bf2baad59caf8f9bb0ccf10b2a4d7791b8aaa23d1d0d0e250ebfd994e30"
     }
   }

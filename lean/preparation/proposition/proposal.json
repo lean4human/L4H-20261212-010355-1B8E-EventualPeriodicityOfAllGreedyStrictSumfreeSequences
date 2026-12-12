@@ -1,0 +1,88 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $t$ and every strictly increasing tuple of positive seeds $s_1<\\cdots<s_t$",
+      "id": "seed-data",
+      "lean_fragment": "∀ (t : ℕ) (seeds : Fin t → ℕ), 1 ≤ t →\n    StrictMono seeds → (∀ i : Fin t, 0 < seeds i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Start with the given $t$ seeds. For every $n>t$, choose $s_n$ to be the least integer greater than $s_{n-1}$ that cannot be written as a sum of exactly $t$ distinct terms from $s_1,\\ldots,s_{n-1}$.",
+      "id": "strict-greedy-sequence",
+      "lean_fragment": "  let isGreedy (t : ℕ) (seeds : Fin t → ℕ) (s : ℕ → ℕ) : Prop :=\n    StrictMono s ∧\n      (∀ i : Fin t, s i.val = seeds i) ∧\n      ∀ n : ℕ, t ≤ n →\n        IsLeast\n          {x : ℕ | s (n - 1) < x ∧\n            ∀ A : Finset ℕ, A ⊆ Finset.range n → A.card = t → x ≠ Finset.sum A s}\n          (s n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the characteristic sequence of $S$ always eventually periodic? In other words, must there exist positive integers $K$ and $m$ such that\n\n$$\n\\forall x\\in\\mathbb{N}_{>0},\\quad x\\ge K\\ \\Longrightarrow\\ \\bigl(x\\in S\\ \\Longleftrightarrow\\ x+m\\in S\\bigr)?\n$$",
+      "id": "eventual-membership-period",
+      "lean_fragment": "    ∃ s : ℕ → ℕ, isGreedy t seeds s ∧\n      ∃ K m : ℕ, 0 < K ∧ 0 < m ∧\n        ∀ x : ℕ, K ≤ x → (x ∈ Set.range s ↔ x + m ∈ Set.range s)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3350dfb928b077580e8ca9faf51dee95de5edc50",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target models exactly the given positive seeds, the successive least admissible choices, and eventual repetition of membership after a positive cutoff with a positive shift.",
+      "credit": "Daan van Berkel and Wieb Bosma state the general conjecture and establish periodicity for specific families. The cited Trureturing classification establishes periodicity and the least parameters for the particular three-seed family in Conjecture Four.",
+      "motivation": "Simple greedy avoidance of sums of distinct entries can produce a complicated range. The conjecture asks whether that range always acquires a repeating membership pattern, for every positive number of seeds and every choice of increasing positive seeds.",
+      "statement": "For every positive integer $t$ and every strictly increasing tuple of positive seeds $s_1<\\cdots<s_t$, let $S=\\{s_n:n\\ge 1\\}$ be the range of the greedy strict sum-free sequence defined below. Is the characteristic sequence of $S$ always eventually periodic? In other words, must there exist positive integers $K$ and $m$ such that\n\n$$\n\\forall x\\in\\mathbb{N}_{>0},\\quad x\\ge K\\ \\Longrightarrow\\ \\bigl(x\\in S\\ \\Longleftrightarrow\\ x+m\\in S\\bigr)?\n$$",
+      "title": "Eventual periodicity conjecture for all greedy strict sum-free sequences"
+    },
+    "zh": {
+      "contribution": "Lean 命题刻画给定的正整数初值、每一步的最小可取值，以及从某个正起点起按某个正平移量重复的值域成员资格。",
+      "credit": "普遍猜想由 Daan van Berkel 和 Wieb Bosma 在原论文中提出，两位作者也证明了若干特定族的周期性。所引的 Trureturing 分类给出了猜想四中指定三初值族的周期性及最小周期参数。",
+      "motivation": "逐项避开互异前项之和的简单贪心规则可以产生复杂的值域。原猜想询问，无论选取多少个初值以及怎样选取严格递增的正整数初值，成员资格是否最终都会重复。",
+      "statement": "对每个正整数 $t$ 和每组严格递增的正整数初值 $s_1<\\cdots<s_t$，令 $S=\\{s_n:n\\ge 1\\}$ 为按下述规则生成的贪心严格无和序列的值域。$S$ 的特征序列是否总是最终周期的？也就是说，是否必有正整数 $K$ 和 $m$ 使得\n\n$$\n\\forall x\\in\\mathbb{N}_{>0},\\quad x\\ge K\\ \\Longrightarrow\\ \\bigl(x\\in S\\ \\Longleftrightarrow\\ x+m\\in S\\bigr)?\n$$",
+      "title": "所有贪心严格无和序列的最终周期性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-010355-1B8E-EventualPeriodicityOfAllGreedyStrictSumfreeSequences",
+  "review_scope": {
+    "boundary_cases": "The seed count may be one. The recurrence starts immediately after the last seed, and the cutoff includes its endpoint.",
+    "correspondence": {
+      "conclusion": "The characteristic sequence of range membership has a repeating tail with some positive shift after some positive value cutoff.",
+      "correspondence": "Translate each one-based sequence position to the corresponding zero-based Lean position. The finite index subsets encode the distinct summands, and equality of characteristic values is the equivalence of range membership.",
+      "definitions": "The source generates an increasing sequence from prescribed seeds by taking the least larger integer outside all sums of the required number of distinct earlier terms.",
+      "hypotheses": "Every positive seed count and every strictly increasing positive seed tuple of that length are admitted.",
+      "reviewer": "site-review-ZcEsFG6-fa_bE2M7avncGBPDvRp_A9qGPbWnlrDrnn4",
+      "scope": "The conjecture asks whether a period always exists. The conditional question about how the least parameters depend on the input remains a separate part of the introduction.",
+      "source_statement": "The introduction states the general eventual-periodicity conjecture on page one and asks it explicitly as the first question on page two."
+    },
+    "dependencies": "The target uses finite sets, their sums and cardinalities, the minimum predicate and the range of a function. The correspondence depends on the definitions on pages one and two.",
+    "domains": "The seed count, sequence entries, cutoff and shift use natural numbers with explicit positivity or positivity inherited from the seed and the strict increase.",
+    "nonvacuity": "For every admitted prefix there are finitely many forbidden sums and infinitely many larger integers, giving a unique least admissible choice and a unique infinite sequence.",
+    "preparer": "site-publication-3350dfb928b077580e8ca9faf51dee95de5edc50",
+    "reviewer": "site-review-ZcEsFG6-fa_bE2M7avncGBPDvRp_A9qGPbWnlrDrnn4",
+    "source_sha256": "c971d8794ca42005c7821fdcf34227eb5042303bead375de8c97c37bf8f6385c",
+    "target_digest": "a4bd3bf2baad59caf8f9bb0ccf10b2a4d7791b8aaa23d1d0d0e250ebfd994e30"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daan van Berkel",
+      "Wieb Bosma"
+    ],
+    "locator": "Introduction, page one, the general conjecture in the paragraph on the prototypical example, and page two, the first question in the paragraph beginning “The type of question we would like to address”.",
+    "path": "README.md",
+    "prior_credit": "Daan van Berkel and Wieb Bosma formulate the general conjecture and establish periodicity for the one-seed case and for families with two or three seeds. The Trureturing boundary classification gives periodicity and the least parameters for the specific three-seed family in Conjecture Four.",
+    "revision": "3350dfb928b077580e8ca9faf51dee95de5edc50",
+    "sha256": "c971d8794ca42005c7821fdcf34227eb5042303bead375de8c97c37bf8f6385c"
+  },
+  "source_digest": "c971d8794ca42005c7821fdcf34227eb5042303bead375de8c97c37bf8f6385c",
+  "sources": {
+    "README.md": {
+      "sha256": "c971d8794ca42005c7821fdcf34227eb5042303bead375de8c97c37bf8f6385c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let isGreedy (t : ℕ) (seeds : Fin t → ℕ) (s : ℕ → ℕ) : Prop :=\n    StrictMono s ∧\n      (∀ i : Fin t, s i.val = seeds i) ∧\n      ∀ n : ℕ, t ≤ n →\n        IsLeast\n          {x : ℕ | s (n - 1) < x ∧\n            ∀ A : Finset ℕ, A ⊆ Finset.range n → A.card = t → x ≠ Finset.sum A s}\n          (s n)\n  ∀ (t : ℕ) (seeds : Fin t → ℕ), 1 ≤ t →\n    StrictMono seeds → (∀ i : Fin t, 0 < seeds i) →\n    ∃ s : ℕ → ℕ, isGreedy t seeds s ∧\n      ∃ K m : ℕ, 0 < K ∧ 0 < m ∧\n        ∀ x : ℕ, K ≤ x → (x ∈ Set.range s ↔ x + m ∈ Set.range s)\n",
+    "state": "preparing",
+    "target_digest": "a4bd3bf2baad59caf8f9bb0ccf10b2a4d7791b8aaa23d1d0d0e250ebfd994e30"
+  },
+  "target_id": "proposition"
+}

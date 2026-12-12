@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A single seed satisfies the order condition automatically, and zero seeds are excluded by the lower bound.",
+      "clause": "seed-data",
+      "conclusion": "The eventual-periodicity obligation is instantiated independently for each seed tuple satisfying these conditions.",
+      "definitions": "The finite ordered index type represents the prescribed tuple from its first entry through its last entry.",
+      "dependencies": "The paper defines the admitted seed data in the first paragraph of the introduction. Lean uses finite indices and the usual order on natural numbers.",
+      "hypotheses": "The seed count is at least one, every seed is positive, and strict monotonicity orders all distinct seed positions.",
+      "nonvacuity": "Each positive length admits seed choices, for instance the successive positive integers beginning at one.",
+      "quantifiers": "The initial quantifiers cover every positive seed count and every seed function of that length.",
+      "scope_and_credit": "The full seed quantifier comes from the general conjecture stated by Daan van Berkel and Wieb Bosma on pages one and two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first Lean recurrence index equals the number of seeds and its predecessor is the last seed. The lower bound of one prevents truncated subtraction at the predecessor.",
+      "clause": "strict-greedy-sequence",
+      "conclusion": "The least-element condition requires both admissibility of the chosen term and its minimality among all admissible larger integers.",
+      "definitions": "A finite set chooses each earlier index at most once. Strict increase makes its entries distinct, and the sum uses exactly the chosen entries.",
+      "dependencies": "This clause uses the strict greedy rule on page one, the ordering of the sequence, and the correspondence between zero-based Lean indices and one-based paper indices.",
+      "hypotheses": "The sequence is strictly increasing and agrees at each initial position with the prescribed seed. A candidate must exceed the preceding value and avoid all the specified sums.",
+      "nonvacuity": "A finite prefix gives finitely many excluded sums. There are integers larger than the preceding term and every excluded sum, so a unique least candidate exists at every step.",
+      "quantifiers": "At every index after the initial seeds the admissibility predicate considers every subset of earlier positions of exactly the seed count.",
+      "scope_and_credit": "The rule belongs to the opening definition by van Berkel and Bosma and applies at every positive seed count covered by the general conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value exactly at the cutoff is included. A larger cutoff is allowed, so a characteristic sequence periodic from its beginning is also covered.",
+      "clause": "eventual-membership-period",
+      "conclusion": "Membership before and after the shift is equivalent for each eligible value, which gives a periodic tail of the characteristic sequence.",
+      "definitions": "The characteristic sequence is represented by the membership predicate of the range. The shift compares that predicate at a value and at the value increased by the modulus.",
+      "dependencies": "The conclusion uses the preceding recursive definition and the membership interpretation of characteristic periodicity given on pages one and two.",
+      "hypotheses": "The cutoff and shift are positive natural numbers. An eligible value is at least the cutoff and is therefore a positive integer.",
+      "nonvacuity": "The range is determined by the unique strict greedy extension. For any finite cutoff the natural numbers supply an infinite tail and strict increase gives arbitrarily large range members.",
+      "quantifiers": "For each seed tuple the target supplies its recursively determined sequence and two positive witnesses, then quantifies over every value at or beyond that cutoff.",
+      "scope_and_credit": "This is the positive proposition in the first question on page two of the van Berkel and Bosma paper. The following question concerns how the least parameters depend on the seeds.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7d6902a50c0f42c47e131ff50949b889518b7d582eab5b2702ac9c8900eb8979",
+  "repository": "lean4human/L4H-20261212-010355-1B8E-EventualPeriodicityOfAllGreedyStrictSumfreeSequences",
+  "reviewer_operation": "site-review-ZcEsFG6-fa_bE2M7avncGBPDvRp_A9qGPbWnlrDrnn4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page one gives the complete greedy strict recurrence, the universal conjecture, and the interpretation in terms of the characteristic sequence. The first question on page two requests exactly that eventual periodicity. The seed data and recurrence determine a unique sequence because each step excludes only finitely many candidate sums. For that sequence a repeating characteristic tail is precisely the asserted eventual equivalence of membership under a positive value shift. The later conditional question about dependence of the least parameters has its own wording and the frozen proposition covers the independently stated yes-or-no question.",
+  "source_digest": "c971d8794ca42005c7821fdcf34227eb5042303bead375de8c97c37bf8f6385c",
+  "target_id": "proposition"
+}
